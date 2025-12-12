@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="org.example.springteamproject.dao.ShopDAO">
+    <select id="getShopList" resultType="org.example.springteamproject.vo.CharacterVO">
+        SELECT * FROM Characters WHERE amount > 0 ORDER BY grade DESC
+    </select>
+
+    <select id="getCharacter" resultType="org.example.springteamproject.vo.CharacterVO">
+        SELECT * FROM Characters WHERE char_id = #{charId}
+    </select>
+
+    <update id="decreaseStock">
+        UPDATE Characters
+        SET amount = amount - 1
+        WHERE char_id = #{charId} AND amount > 0
+    </update>
+</mapper>
