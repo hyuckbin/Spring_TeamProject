@@ -6,6 +6,12 @@
         INSERT INTO Users (email, password, nickname)
         VALUES (#{email}, #{password}, #{nickname})
     </insert>
+    <!-- 계산된 최종 값을 업데이트-->
+    <update id="updateUserPoint">
+        UPDATE Users
+        SET point = #{point}
+        WHERE user_id = #{userId}
+    </update>
 
     <select id="login" resultType="org.example.springteamproject.vo.UserVO">
         SELECT * FROM Users
