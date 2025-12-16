@@ -23,7 +23,7 @@ public class TodoController {
     @RequestMapping(value = "/list", method = RequestMethod.GET)
     public String todoList(Model model, HttpSession session) {
         UserVO user = (UserVO) session.getAttribute("login");
-        if (user == null) return "redirect:/user/login"; // 로그인 안 했으면 튕겨내기
+//        if (user == null) return "redirect:/user/login"; // 로그인 안 했으면 튕겨내기
 
         List<TodoVO> list = todoService.getTodoList(user.getUserId());
         model.addAttribute("list", list); // 화면(JSP)으로 리스트 전달
