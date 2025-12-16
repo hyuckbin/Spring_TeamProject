@@ -42,9 +42,9 @@ public class UserController {
     }
 
     // 회원가입 페이지 이동
-    @RequestMapping(value = "/signup", method = RequestMethod.GET)
+    @RequestMapping(value = "/register", method = RequestMethod.GET)
     public String signupPage() {
-        return "signup";
+        return "register";
     }
 
     // 회원가입 처리
