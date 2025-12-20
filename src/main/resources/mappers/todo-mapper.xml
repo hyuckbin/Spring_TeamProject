@@ -40,4 +40,11 @@
         DELETE FROM Todos WHERE todo_id = #{todoId}
     </delete>
 
+    <select id="selectListByDate" resultType="org.example.springteamproject.vo.TodoVO">
+        SELECT * FROM Todos
+        WHERE user_id = #{userId} AND dueDate = #{date}
+        ORDER BY
+            is_done ASC,   priority DESC, todo_id ASC
+    </select>
+
 </mapper>

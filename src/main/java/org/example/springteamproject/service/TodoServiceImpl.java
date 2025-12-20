@@ -25,7 +25,10 @@ public class TodoServiceImpl {
         return todoDAO.getTodoList(userId);
     }
 
-    // ★ 상세 조회 추가
+    public List<TodoVO> getTodoListByDate(Long userId, String date) {
+        return todoDAO.selectListByDate(userId, date);
+    }
+
     public TodoVO getTodo(Long todoId) {
         return todoDAO.getTodo(todoId);
     }

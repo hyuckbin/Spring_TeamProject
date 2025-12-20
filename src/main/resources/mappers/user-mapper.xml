@@ -17,4 +17,8 @@
         SELECT * FROM Users
         WHERE email = #{email} AND password = #{password}
     </select>
+
+    <select id="getPoint">
+        SELECT point FROM Users WHERE user_id = #{userId}
+    </select>
 </mapper>

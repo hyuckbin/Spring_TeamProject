@@ -10,13 +10,14 @@
 
 <div class="status-bar">
     <div class="user-info">
-        <span class="user-nickname">PLAYER_01</span>
-        <span class="btn-settings">⚙️</span>
+        <span class="user-nickname">${sessionScope.login.nickname}</span>
+        <a href="${pageContext.request.contextPath}/user/logout">⚙</a>
+
     </div>
 
     <div class="coin-display">
         <div class="coin-icon">P</div>
-        <span class="coin-amount">1,250 P</span>
+        <span class="coin-amount">${sessionScope.login.point}P</span>
     </div>
 </div>
 
@@ -53,7 +54,7 @@
         <div class="window-close-btn" onclick="closeWindow('win-shop')">X</div>
     </div>
     <div class="window-content">
-        <iframe src="${pageContext.request.contextPath}/shop/view" class="content-frame"></iframe>
+        <iframe src="${pageContext.request.contextPath}/shop/list" class="content-frame"></iframe>
     </div>
 </div>
 
@@ -63,7 +64,7 @@
         <div class="window-close-btn" onclick="closeWindow('win-collection')">X</div>
     </div>
     <div class="window-content">
-        <iframe src="${pageContext.request.contextPath}/collection/view" class="content-frame"></iframe>
+        <iframe src="${pageContext.request.contextPath}/collection/my" class="content-frame"></iframe>
     </div>
 </div>
 
@@ -177,6 +178,25 @@
             };
         };
     });
+
+    function updateGameInterface() {
+        // 1. 포인트 갱신 (AJAX 비동기 통신)
+        fetch('${pageContext.request.contextPath}/user/api/point')
+            .then(response => response.text())
+            .then(point => {
+                // 상단 상태바의 포인트 텍스트 변경
+                // .coin-amount 클래스를 가진 요소를 찾아 변경
+                document.querySelector('point').innerText = Number(point).toLocaleString() + " P";
+            })
+            .catch(err => console.error('포인트 갱신 실패:', err));
+
+        const collectionFrame = document.querySelector('#win-collection iframe');
+        if(collectionFrame) {
+            collectionFrame.contentWindow.location.reload();
+        }
+        // const todoFrame = document.querySelector('#win-todo iframe');
+        // if(todoFrame) todoFrame.contentWindow.location.reload();
+    }
 </script>
 
 </body>
