@@ -19,18 +19,18 @@ public class TodoController {
     @Autowired
     private TodoServiceImpl todoService;
 
-    // 내 할 일 목록 보기
+    // 1. 목록 보기 (기존과 동일하지만 데이터가 더 많음)
     @RequestMapping(value = "/list", method = RequestMethod.GET)
     public String todoList(Model model, HttpSession session) {
         UserVO user = (UserVO) session.getAttribute("login");
-//        if (user == null) return "redirect:/user/login"; // 로그인 안 했으면 튕겨내기
+        if (user == null) return "redirect:/user/login";
 
         List<TodoVO> list = todoService.getTodoList(user.getUserId());
-        model.addAttribute("list", list); // 화면(JSP)으로 리스트 전달
+        model.addAttribute("list", list);
         return "todolist"; // todolist.jsp
     }
 
-    // 할 일 추가
+    // 2. 할 일 추가 (항목이 늘어남)
     @RequestMapping(value = "/add", method = RequestMethod.POST)
     public String addTodo(TodoVO vo, HttpSession session) {
         UserVO user = (UserVO) session.getAttribute("login");
@@ -39,23 +39,42 @@ public class TodoController {
         return "redirect:/todo/list";
     }
 
-    // 할 일 삭제
-    @RequestMapping(value = "/delete", method = RequestMethod.GET)
-    public String deleteTodo(Long id) {
-        todoService.removeTodo(id);
+    // 3. ★상세보기 페이지 이동 (New!)★
+    @RequestMapping(value = "/detail", method = RequestMethod.GET)
+    public String todoDetail(Long id, Model model) {
+        TodoVO vo = todoService.getTodo(id);
+        model.addAttribute("todo", vo);
+        return "tododetail"; // tododetail.jsp (새로 만듦)
+    }
+
+    // 4. ★수정 폼으로 이동 (New!)★
+    @RequestMapping(value = "/edit", method = RequestMethod.GET)
+    public String editForm(Long id, Model model) {
+        TodoVO vo = todoService.getTodo(id);
+        model.addAttribute("todo", vo);
+        return "todoedit"; // todoedit.jsp (새로 만듦)
+    }
+
+    // 5. ★수정 처리 (New!)★
+    @RequestMapping(value = "/update", method = RequestMethod.POST)
+    public String updateTodo(TodoVO vo) {
+        todoService.updateTodo(vo);
+        return "redirect:/todo/detail?id=" + vo.getTodoId(); // 수정 후 상세페이지로 복귀
+    }
+
+    // 6. 완료 처리 (포인트 지급)
+    @RequestMapping(value = "/complete", method = RequestMethod.GET)
+    public String completeTodo(Long todoId, HttpSession session) {
+        UserVO user = (UserVO) session.getAttribute("login");
+        todoService.completeTodo(todoId, user);
+        session.setAttribute("login", user); // 세션 포인트 갱신
         return "redirect:/todo/list";
     }
 
-    // ★ 할 일 완료 (포인트 지급) ★
-    @RequestMapping(value = "/complete", method = RequestMethod.GET)
-    public String completeTodo(TodoVO vo, HttpSession session) {
-        UserVO user = (UserVO) session.getAttribute("login");
-        // 서비스에서 트랜잭션으로 묶인 "상태변경 + 포인트지급" 실행
-        todoService.completeTodo(vo, user);
-
-        // 세션에 있는 유저 정보(포인트)도 업데이트 해줘야 화면에 바로 반영됨
-        session.setAttribute("login", user);
-
+    // 7. 삭제
+    @RequestMapping(value = "/delete", method = RequestMethod.GET)
+    public String deleteTodo(Long id) {
+        todoService.removeTodo(id);
         return "redirect:/todo/list";
     }
 }
