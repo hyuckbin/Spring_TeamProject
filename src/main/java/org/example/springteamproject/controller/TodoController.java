@@ -23,7 +23,7 @@ public class TodoController {
     @RequestMapping(value = "/list", method = RequestMethod.GET)
     public String todoList(Model model, HttpSession session) {
         UserVO user = (UserVO) session.getAttribute("login");
-        if (user == null) return "redirect:/user/login";
+//        if (user == null) return "redirect:/user/login";
 
         List<TodoVO> list = todoService.getTodoList(user.getUserId());
         model.addAttribute("list", list);

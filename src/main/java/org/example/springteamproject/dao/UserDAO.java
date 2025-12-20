@@ -8,4 +8,6 @@ public interface UserDAO {
     // 로그인 (이메일/비번으로 조회)
     int updateUserPoint(UserVO vo); // 포인트 변경 (증가/감소)
     UserVO login(UserVO vo);
+
+    int getPoint(long userId);
 }

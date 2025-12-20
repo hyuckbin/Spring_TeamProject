@@ -1,0 +1,156 @@
+@charset "UTF-8";
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* 1. 배경 설정 */
+body {
+    background-color: #000 !important;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    font-family: 'Press Start 2P', cursive;
+    overflow: hidden;
+}
+
+/* 2. 가로 스크롤 컨테이너 */
+.shop-container {
+    display: grid;
+    /* 세로 2줄, 높이는 카드 크기에 맞춰 230px로 조정 */
+    grid-template-rows: repeat(2, 230px);
+    grid-auto-flow: column;
+
+    /* [수정1] 좌우 간격 축소 (15px -> 8px) */
+    gap: 10px 8px;
+
+    width: 100%;
+    height: 480px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px 15px; /* 패딩도 살짝 줄임 */
+    box-sizing: border-box;
+
+    scrollbar-width: thin;
+    scrollbar-color: #ffd700 #222;
+}
+
+/* 스크롤바 디자인 */
+.shop-container::-webkit-scrollbar { height: 8px; }
+.shop-container::-webkit-scrollbar-track { background: #222; border-radius: 4px; }
+.shop-container::-webkit-scrollbar-thumb {
+    background: #ffd700;
+    border-radius: 4px;
+    border: 1px solid #000;
+}
+
+/* 3. 아이템 카드 (Compact Layout) */
+.item-card {
+    background-color: transparent;
+    width: 150px; /* 너비 살짝 축소 */
+    height: 220px; /* 높이 확보 */
+    box-sizing: border-box;
+
+    /* [수정4] 내부 간격 최소화 (Flex 사용) */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; /* 위쪽부터 차곡차곡 */
+    gap: 6px; /* 요소 사이 간격 6px로 통일 */
+}
+
+/* 4. 이미지 래퍼 (크기 확대) */
+.img-wrapper {
+    position: relative;
+    /* [수정2] 사진 크기 확대 (90px -> 130px) */
+    width: 130px;
+    height: 130px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #111;
+    margin-top: 5px; /* 상단 여백 최소화 */
+}
+
+.item-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+    border: 3px solid #fff;
+    box-sizing: border-box;
+    background-color: #000;
+}
+
+/* 등급별 테두리 색상 */
+.border-COMMON { border-color: #a0a0a0; box-shadow: 0 0 5px #a0a0a0; }
+.border-RARE   { border-color: #00ffff; box-shadow: 0 0 8px #00ffff; }
+.border-EPIC   { border-color: #ff00ff; box-shadow: 0 0 8px #ff00ff; }
+.border-LEGEND { border-color: #ffd700; box-shadow: 0 0 10px #ffd700; }
+
+/* 5. 텍스트 정보 (Compact) */
+.item-info {
+    text-align: center;
+    width: 100%;
+    /* [수정4] 불필요한 마진 제거 */
+    margin: 0;
+    line-height: 1.2;
+}
+
+.item-name {
+    font-size: 10px;
+    color: #fff;
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 140px; /* 이름 길면 잘리게 */
+}
+
+/* [수정3] 가격/수량 한 줄 스타일 */
+.item-meta {
+    font-size: 8px; /* 글씨 작게 */
+    color: #ffd700; /* 가격 색상 */
+    letter-spacing: -0.5px; /* 자간 좁게 */
+}
+.stock-text {
+    color: #888; /* 수량은 회색으로 */
+    margin-left: 4px;
+}
+
+/* 6. Buy 버튼 (작고 납작하게) */
+.btn-buy {
+    /* [수정2] 버튼 작게 */
+    width: 130px; /* 이미지 너비와 맞춤 */
+    padding: 6px 0; /* 패딩 축소 */
+
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    cursor: pointer;
+
+    background-color: #000;
+    color: #ffd700;
+    border: 2px solid #ffd700;
+    box-shadow: 3px 3px 0px #b8860b; /* 그림자도 살짝 줄임 */
+
+    transition: all 0.1s;
+    transform: translateY(0);
+}
+
+.btn-buy:active {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+}
+.btn-buy:hover { background-color: #111; }
+
+.btn-soldout {
+    width: 130px;
+    padding: 6px 0;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    background: #000;
+    color: #555;
+    border: 2px solid #555;
+    cursor: not-allowed;
+}

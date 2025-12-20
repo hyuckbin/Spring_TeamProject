@@ -20,4 +20,8 @@ public class UserServiceImpl {
     public UserVO login(UserVO vo) {
         return userDAO.login(vo);
     }
+
+    public int getPoint(long userId) {
+        return userDAO.getPoint(userId);
+    }
 }
