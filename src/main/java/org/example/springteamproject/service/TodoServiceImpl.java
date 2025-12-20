@@ -25,26 +25,33 @@ public class TodoServiceImpl {
         return todoDAO.getTodoList(userId);
     }
 
-    // ★ 할 일 완료 시 포인트 지급 로직 ★
-    @Transactional // 두 개의 DB 작업(투두업데이트, 포인트지급)을 하나로 묶음
-    public void completeTodo(TodoVO todoVO, UserVO userVO) {
-        // 1. 투두 상태 변경 (완료 처리)
-        todoVO.setIsDone(true);
-        todoDAO.updateTodo(todoVO);
-
-        // 2. 포인트 지급 (난이도에 따라 다르게 줄 수도 있음. 여기선 고정 100점)
-        int reward = 100;
-        userVO.setPoint(userVO.getPoint() + reward);
-        userDAO.updateUserPoint(userVO);
+    // ★ 상세 조회 추가
+    public TodoVO getTodo(Long todoId) {
+        return todoDAO.getTodo(todoId);
     }
 
-    // 할 일 취소 (완료 해제)
-    public void uncheckTodo(TodoVO vo) {
-        vo.setIsDone(false);
-        todoDAO.updateTodo(vo);
-        // 취소 시 포인트 회수 로직은 선택 사항 (여기선 생략)
+    // ★ 내용 수정 추가
+    public int updateTodo(TodoVO vo) {
+        return todoDAO.updateTodoContent(vo);
     }
 
+    // 완료 처리 (로직 변경: boolean -> String "Y")
+    @Transactional
+    public void completeTodo(Long todoId, UserVO user) {
+        // 1. 기존 정보 가져오기
+        TodoVO vo = todoDAO.getTodo(todoId);
+        if(vo == null) return;
+
+        // 2. 상태 변경 (N -> Y)
+        vo.setIsDone("Y");
+        todoDAO.updateTodoStatus(vo);
+
+        // 3. 포인트 지급 (+100)
+        user.setPoint(user.getPoint() + 100);
+        userDAO.updateUserPoint(user);
+    }
+
+    // 삭제
     public int removeTodo(Long todoId) {
         return todoDAO.deleteTodo(todoId);
     }

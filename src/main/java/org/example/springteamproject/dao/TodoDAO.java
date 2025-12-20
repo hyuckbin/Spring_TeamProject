@@ -4,12 +4,13 @@ import org.example.springteamproject.vo.TodoVO;
 import java.util.List;
 
 public interface TodoDAO {
-    // 할 일 등록
     int insertTodo(TodoVO vo);
-    // 내 할 일 목록 조회
     List<TodoVO> getTodoList(Long userId);
-    // 할 일 완료 상태 변경
-    int updateTodo(TodoVO vo);
-    // 할 일 삭제
+
+    // 추가된 기능
+    TodoVO getTodo(Long todoId);            // 상세 조회
+    int updateTodoContent(TodoVO vo);       // 내용 수정
+    int updateTodoStatus(TodoVO vo);        // 완료 상태 변경
+
     int deleteTodo(Long todoId);
 }
