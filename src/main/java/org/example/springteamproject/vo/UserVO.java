@@ -5,11 +5,11 @@ import java.util.Date;
 
 @Data
 public class UserVO {
-    private Long userId;       // user_id
-    private String email;
-    private String password;
-    private String nickname;
-    private Integer point;
-    private Integer dailyPoint;
-    private Date createdAt;
+    private long userId;      // DB: user_id (BIGINT)
+    private String email;     // DB: email
+    private String password;  // DB: password
+    private String nickname;  // DB: nickname
+    private int point;        // DB: point
+    private int dailyPoint;   // DB: daily_point
+
 }

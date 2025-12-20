@@ -4,10 +4,11 @@ import lombok.Data;
 
 @Data
 public class CharacterVO {
-    private Integer charId;    // char_id
-    private String name;
-    private String grade;
-    private String description;
-    private Integer amount;    // 재고
+    private int charId;       // DB: char_id
+    private String name;      // DB: name
+    private String grade;     // DB: grade (Common, Rare)
+    private String description; // DB: description
+    private int amount;       // DB: amount (남은 수량)
     private String imageUrl;
+
 }
