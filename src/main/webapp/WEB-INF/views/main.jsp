@@ -11,8 +11,10 @@
 
 <div class="status-bar">
     <div class="user-info">
-        <span class="user-nickname">${sessionScope.login.nickname}</span>
-        <a href="${pageContext.request.contextPath}/user/logout">⚙</a>
+        <span class="user-nickname">${sessionScope.login.nickname} <span class="user-name">님</span></span>
+        <a href="${pageContext.request.contextPath}/user/logout">
+            <img class="btn-logout" src="${pageContext.request.contextPath}/resources/img/icon_logout.png" width="20px" height="20px">
+        </a>
 
     </div>
 
