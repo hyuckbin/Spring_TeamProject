@@ -10,5 +10,6 @@ public class CharacterVO {
     private String description; // DB: description
     private int amount;       // DB: amount (남은 수량)
     private String imageUrl;
+    private int price;
 
 }
