@@ -33,5 +33,13 @@
     </div>
 </div>
 
+<script>
+    // URL에 ?error=duplicate 가 있으면 경고창 띄우기
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('error') === 'duplicate') {
+        alert("🚨 이미 가입된 이메일입니다! 다른 이메일을 사용해주세요.");
+    }
+</script>
+
 </body>
 </html>

@@ -50,6 +50,15 @@ public class UserController {
     // 회원가입 처리
     @RequestMapping(value = "/signupProcess", method = RequestMethod.POST)
     public String signupProcess(UserVO vo) {
+
+        // 1. 이메일 중복 검사
+        int count = userService.checkEmail(vo.getEmail());
+        if (count > 0) {
+            // 중복이라면? -> 가입 페이지로 돌려보내면서 에러 신호(error=duplicate)를 줌
+            return "redirect:/user/register?error=duplicate";
+        }
+
+        // 2. 문제 없으면 가입 진행
         userService.register(vo);
         return "redirect:/user/login";
     }
