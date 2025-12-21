@@ -234,8 +234,21 @@ body {
     border: none;
     cursor: pointer;
     transition: transform 0.2s;
+    filter: drop-shadow(0 0 2px #000)
+    drop-shadow(0 0 2px #000)
+    drop-shadow(0 0 10px #00ffff); /* 색상은 아이콘마다 다르게 주면 더 예쁨 */
 }
-.launcher-btn:hover { transform: scale(1.1); }
+.icon-todo {animation: float 2.4s ease-in-out infinite;}
+.icon-coll {animation: float 2.8s ease-in-out infinite;}
+.icon-shop {animation: float 2.6s ease-in-out infinite;}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-7px); }
+    100% { transform: translateY(0px); }
+}
+.launcher-btn:hover { transform: scale(1.1); filter: drop-shadow(0 0 2px #000)
+drop-shadow(0 0 15px #ff00ff);}
 .launcher-icon-img {
     width: 64px;
     height: 64px;
@@ -351,4 +364,26 @@ body {
 }
 .app-window.moved.open {
     transform: scale(1);
+}
+
+.menu-item {
+    /* 1. 반투명 검은색 배경 (배경 패턴을 눌러줌) */
+    background-color: rgba(0, 0, 0, 0.6);
+
+    /* 2. 테두리를 줘서 구획을 명확하게 (선택사항) */
+    border: 2px solid #00ffff;
+    border-radius: 10px; /* 둥글게 하거나, 0으로 해서 각지게 */
+
+    /* 3. 내부 여백 확보 */
+    padding: 15px;
+    margin-bottom: 20px;
+
+    /* 4. (옵션) 배경 블러 효과 - 뒤에 있는 배경 흐리게 */
+    backdrop-filter: blur(3px);
+
+    /* 정렬 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 150px; /* 적절한 너비 */
 }
