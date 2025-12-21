@@ -186,6 +186,7 @@ body {
 
 /* 좌측 상단: 유저 정보 */
 .user-info {
+    margin-top: 30px;
     pointer-events: auto;
     display: flex;
     align-items: center;
@@ -195,11 +196,16 @@ body {
     border: 2px solid #00ffff;
     border-radius: 10px;
 }
-.user-nickname { font-size: 16px; color: #fff; }
+.user-nickname { font-size: 16px; color: #ffd700; }
+.user-name { font-size: 16px; color: #fff; }
 .btn-settings { font-size: 20px; cursor: pointer; }
+.btn-logout {
+    margin-top: 5px;
+}
 
 /* 우측 상단: 코인 잔액 */
 .coin-display {
+    margin-top: 30px;
     pointer-events: auto;
     display: flex;
     align-items: center;
@@ -216,12 +222,12 @@ body {
 /* 좌측 사이드바 (Launcher Dock) */
 .launcher-dock {
     position: fixed;
-    top: 50%;
+    top: 55%;
     left: 40px;
     transform: translateY(-50%);
     display: flex;
     flex-direction: column;
-    gap: 30px;
+    gap: 50px;
     z-index: 900;
 }
 
@@ -236,7 +242,7 @@ body {
     transition: transform 0.2s;
     filter: drop-shadow(0 0 2px #000)
     drop-shadow(0 0 2px #000)
-    drop-shadow(0 0 10px #00ffff); /* 색상은 아이콘마다 다르게 주면 더 예쁨 */
+    drop-shadow(0 0 10px #00ffff);
 }
 .icon-todo {animation: float 2.4s ease-in-out infinite;}
 .icon-coll {animation: float 2.8s ease-in-out infinite;}
