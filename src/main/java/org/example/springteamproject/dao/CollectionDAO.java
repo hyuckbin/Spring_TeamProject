@@ -8,4 +8,5 @@ public interface CollectionDAO {
     int insertCollection(CollectionVO vo);
     // 내 도감 목록 조회
     List<CollectionVO> selectMyCollection(Long userId);
+    int deleteCollection(int collectionId);
 }

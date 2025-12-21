@@ -20,10 +20,15 @@
 
             s.name,
             s.image_url,
-            s.grade
+            s.grade,
+            s.description
         FROM Collections c    JOIN Characters s ON c.char_id = s.char_id
 
         WHERE c.user_id = #{userId}
         ORDER BY c.acquired_at DESC
     </select>
+
+    <delete id="deleteCollection" parameterType="int">
+        DELETE FROM Collections WHERE collection_id = #{collectionId}
+    </delete>
 </mapper>

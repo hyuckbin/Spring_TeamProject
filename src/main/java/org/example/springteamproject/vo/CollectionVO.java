@@ -14,6 +14,7 @@ public class CollectionVO {
     private String name;     // 몬스터 이름
     private String imageUrl; // 이미지 파일명
     private String grade;    // 등급
+    private String description;
 
     public long getCollectionId() {
         return collectionId;

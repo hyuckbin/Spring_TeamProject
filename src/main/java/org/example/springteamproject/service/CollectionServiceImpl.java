@@ -15,4 +15,9 @@ public class CollectionServiceImpl {
     public List<CollectionVO> getMyCollection(Long userId) {
         return collectionDAO.selectMyCollection(userId);
     }
+
+    public int deleteCollection(int collectionId) {
+        return collectionDAO.deleteCollection(collectionId);
+
+    }
 }
