@@ -10,4 +10,25 @@
     <select id="getMyCollection" resultType="org.example.springteamproject.vo.CollectionVO">
         SELECT * FROM Collections WHERE user_id = #{userId}
     </select>
+
+    <select id="selectMyCollection" resultType="org.example.springteamproject.vo.CollectionVO">
+        SELECT
+            c.collection_id,
+            c.user_id,
+            c.char_id,
+            c.acquired_at,
+
+            s.name,
+            s.image_url,
+            s.grade,
+            s.description
+        FROM Collections c    JOIN Characters s ON c.char_id = s.char_id
+
+        WHERE c.user_id = #{userId}
+        ORDER BY c.acquired_at DESC
+    </select>
+
+    <delete id="deleteCollection" parameterType="int">
+        DELETE FROM Collections WHERE collection_id = #{collectionId}
+    </delete>
 </mapper>

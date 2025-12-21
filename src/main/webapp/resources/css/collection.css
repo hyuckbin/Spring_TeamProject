@@ -1,5 +1,6 @@
 @charset "UTF-8";
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css');
 
 /* 1. 기본 설정 */
 body {
@@ -7,17 +8,25 @@ body {
     color: #fff;
     margin: 0;
     padding: 0;
-    font-family: 'Press Start 2P', cursive;
-    overflow: hidden; /* 전체 스크롤 방지 */
+    overflow: hidden;
     height: 100vh;
     display: flex;
     flex-direction: column;
+    font-family: 'Galmuri9', 'Press Start 2P', sans-serif !important;
 }
 
-/* 2. 헤더 (총 개수 표시) */
+.terminal-title, .window-header, h2 {
+    font-family: 'Galmuri11', 'Press Start 2P', sans-serif !important;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #111; }
+::-webkit-scrollbar-thumb { background: #ff00ff; border-radius: 3px; }
+
+/* 2. 헤더 */
 .collection-header {
-    padding: 15px 20px;
-    border-bottom: 2px solid #ff00ff; /* 마젠타 테두리 */
+    padding: 10px 20px;
+    border-bottom: 2px solid #ff00ff;
     background-color: #050011;
     color: #ff00ff;
     font-size: 12px;
@@ -27,68 +36,98 @@ body {
     flex-shrink: 0;
 }
 
-/* 3. 그리드 컨테이너 (가로 스크롤 & 2줄) */
+/* 3. 그리드 컨테이너 */
 .collection-grid {
     display: grid;
-    /* 세로 2줄 고정 */
-    grid-template-rows: repeat(2, 230px);
-    grid-auto-flow: column; /* 데이터가 오른쪽으로 흐름 */
-
-    gap: 10px 8px; /* 상점과 동일한 간격 */
+    grid-template-rows: repeat(2, 215px);
+    grid-auto-flow: column;
+    gap: 0px 10px;
 
     width: 100%;
-    height: 480px;
-    overflow-x: auto; /* 가로 스크롤 */
+    height: calc(100vh - 40px);
+    overflow-x: auto;
     overflow-y: hidden;
     padding: 10px 15px;
     box-sizing: border-box;
 
-    /* 스크롤바 스타일 */
     scrollbar-width: thin;
     scrollbar-color: #ff00ff #222;
 }
 
-/* 스크롤바 디자인 (Webkit) */
 .collection-grid::-webkit-scrollbar { height: 8px; }
 .collection-grid::-webkit-scrollbar-track { background: #222; border-radius: 4px; }
 .collection-grid::-webkit-scrollbar-thumb {
-    background: #ff00ff; /* 도감 테마색 (마젠타) */
+    background: #ff00ff;
     border-radius: 4px;
     border: 1px solid #000;
 }
 
-/* 4. 도감 카드 (Compact 스타일) */
+/* 4. 도감 카드 */
 .col-card {
     background-color: transparent;
-    width: 150px;
-    height: 220px;
+    width: 140px;
+    /* [수정] 카드 높이 더 축소 (210px -> 190px) */
+    height: 190px;
     box-sizing: border-box;
+    position: relative;
 
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
-    gap: 6px;
 
+    /* [핵심 수정] 위아래로 찢지 않고(space-between 제거), 위쪽 정렬(flex-start) */
+    justify-content: flex-start;
+
+    /* [핵심 수정] 이미지와 텍스트 사이 간격 5px로 고정 */
+    gap: 5px;
+
+    padding-bottom: 2px;
     transition: transform 0.2s;
 }
 
 .col-card:hover {
-    transform: translateY(-5px); /* 호버 시 살짝 뜸 */
-    background-color: rgba(255, 0, 255, 0.05); /* 살짝 배경색 */
+    transform: translateY(-5px);
+    z-index: 10;
 }
+
+/* 툴팁 (기존 유지) */
+.col-tooltip {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, 50%);
+    width: 140px;
+    background-color: rgba(0, 0, 0, 0.9);
+    border: 1px solid #fff;
+    padding: 10px;
+    box-sizing: border-box;
+    text-align: center;
+    z-index: 999;
+    pointer-events: none;
+    backdrop-filter: blur(2px);
+}
+.img-wrapper:hover .col-tooltip {
+    display: block;
+}
+.tooltip-name { color: #00ffff; font-size: 10px; margin-bottom: 5px; }
+.tooltip-grade { color: #ffd700; font-size: 8px; margin-bottom: 5px; display: block;}
+.tooltip-desc { color: #ccc; font-size: 8px; line-height: 1.4; word-break: keep-all; }
+
 
 /* 이미지 래퍼 */
 .img-wrapper {
     position: relative;
-    width: 130px; /* 상점과 동일한 큰 이미지 */
-    height: 130px;
+    width: 120px;
+    height: 120px;
 
     display: flex;
     justify-content: center;
     align-items: center;
     background: #111;
-    margin-top: 5px;
+
+    /* [수정] margin-top 제거 (gap으로 대체) */
+    margin-top: 0;
 }
 
 .monster-img {
@@ -96,47 +135,74 @@ body {
     height: 100%;
     object-fit: contain;
     image-rendering: pixelated;
-    border: 3px solid #fff;
+    border: 2px solid #fff;
     box-sizing: border-box;
     background-color: #000;
 }
 
-/* 등급별 테두리 색상 */
-.border-COMMON { border-color: #a0a0a0; box-shadow: 0 0 5px #a0a0a0; }
-.border-RARE   { border-color: #00ffff; box-shadow: 0 0 8px #00ffff; }
-.border-EPIC   { border-color: #ff00ff; box-shadow: 0 0 8px #ff00ff; }
-.border-LEGEND { border-color: #ffd700; box-shadow: 0 0 10px #ffd700; }
+.monster-img.border-COMMON { border-color: #a0a0a0; box-shadow: 0 0 5px #a0a0a0; }
+.monster-img.border-RARE   { border-color: #00ffff; box-shadow: 0 0 8px #00ffff; }
+.monster-img.border-EPIC   { border-color: #ff00ff; box-shadow: 0 0 8px #ff00ff; }
+.monster-img.border-LEGEND { border-color: #ffd700; box-shadow: 0 0 10px #ffd700; }
 
-/* 5. 텍스트 정보 */
+/* 텍스트 정보 */
 .monster-info {
     text-align: center;
     width: 100%;
-    margin: 0;
     line-height: 1.2;
+    margin-top: 3px;
 }
 
 .monster-name {
-    font-size: 10px;
+    font-size: 11px;
     color: #fff;
-    margin-bottom: 3px;
+    margin-bottom: 2px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-width: 140px;
+    max-width: 130px;
 }
 
 .acquire-date {
-    font-size: 8px;
-    color: #ff00ff; /* 획득일 강조 색상 */
-    letter-spacing: -0.5px;
+    font-size: 9.5px;
+    color: #ff00ff;
 }
 
-/* 6. 빈 데이터 메시지 */
+/* 삭제 버튼 */
+.btn-delete {
+    width: 110px;
+    padding: 5px 0;
+    font-family: 'Galmuri9', 'Press Start 2P', cursive;
+    font-size: 9px;
+    cursor: pointer;
+
+    background-color: #000;
+    color: #ff0000;
+    border: 2px solid #ff0000;
+    box-shadow: 2px 2px 0px #800000;
+
+    transition: all 0.1s;
+
+    /* [핵심 수정] 버튼만 바닥으로 밀어내기! */
+    margin-top: auto;
+    margin-bottom: 2px;
+}
+
+.btn-delete:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+}
+.btn-delete:hover {
+    background-color: #ff0000;
+    color: #000;
+}
+
+/* 빈 데이터 메시지 */
 .empty-msg {
     color: #555;
     margin-top: 50px;
     font-size: 10px;
-    position: absolute; /* 그리드 흐름 방해 안 받게 */
+    position: absolute;
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);

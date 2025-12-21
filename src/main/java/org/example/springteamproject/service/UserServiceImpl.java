@@ -23,6 +23,7 @@ public class UserServiceImpl {
 
     public int checkEmail(String email) {
         return userDAO.checkEmail(email);
+    }
 
     public int getPoint(long userId) {
         return userDAO.getPoint(userId);

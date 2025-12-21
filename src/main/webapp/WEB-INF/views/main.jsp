@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -16,23 +17,23 @@
     </div>
 
     <div class="coin-display">
-        <div class="coin-icon">P</div>
-        <span class="coin-amount">${sessionScope.login.point}P</span>
+        <img src="${pageContext.request.contextPath}/resources/img/point.png" width="20px" height="20px">
+        <span class="coin-amount">${sessionScope.login.point}</span>
     </div>
 </div>
 
 <div class="launcher-dock">
-    <button class="launcher-btn" onclick="openWindow('win-todo',this)">
+    <button class="launcher-btn icon-todo" onclick="openWindow('win-todo',this)">
         <img src="${pageContext.request.contextPath}/resources/img/icon_todo.png" alt="Todo" class="launcher-icon-img">
         <span class="launcher-label">TodoList</span>
     </button>
 
-    <button class="launcher-btn" onclick="openWindow('win-shop',this)">
+    <button class="launcher-btn icon-shop" onclick="openWindow('win-shop',this)">
         <img src="${pageContext.request.contextPath}/resources/img/icon_shop.png" alt="Shop" class="launcher-icon-img">
         <span class="launcher-label">Shop</span>
     </button>
 
-    <button class="launcher-btn" onclick="openWindow('win-collection',this)">
+    <button class="launcher-btn icon-coll" onclick="openWindow('win-collection',this)">
         <img src="${pageContext.request.contextPath}/resources/img/icon_collection.png" alt="Collection" class="launcher-icon-img">
         <span class="launcher-label">Collection</span>
     </button>

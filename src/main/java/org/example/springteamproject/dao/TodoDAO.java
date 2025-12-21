@@ -1,5 +1,6 @@
 package org.example.springteamproject.dao;
 
+import org.apache.ibatis.annotations.Param;
 import org.example.springteamproject.vo.TodoVO;
 import java.util.List;
 
@@ -13,5 +14,6 @@ public interface TodoDAO {
     int updateTodoStatus(TodoVO vo);        // 완료 상태 변경
 
     int deleteTodo(Long todoId);
-    List<TodoVO> selectListByDate(Long userId,String date);
+    List<TodoVO> selectListByDate(@Param("userId") Long userId, @Param("date") String date);
+
 }
