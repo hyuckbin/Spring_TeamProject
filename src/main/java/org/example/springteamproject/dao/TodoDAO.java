@@ -13,4 +13,5 @@ public interface TodoDAO {
     int updateTodoStatus(TodoVO vo);        // 완료 상태 변경
 
     int deleteTodo(Long todoId);
+    List<TodoVO> selectListByDate(Long userId,String date);
 }

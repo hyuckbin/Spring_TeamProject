@@ -1,35 +1,62 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-
 <!DOCTYPE html>
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>회원가입 - TodoMon</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Todo RPG - Register</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/style.css">
 </head>
-<body class="bg-light d-flex align-items-center justify-content-center" style="height: 100vh;">
+<body>
 
-<div class="card shadow p-4" style="width: 400px;">
-    <h3 class="text-center mb-4">회원가입</h3>
+<div class="terminal-window" style="width: 600px;">
 
-    <form action="${pageContext.request.contextPath}/user/signupProcess" method="post">
-        <div class="mb-3">
-            <label class="form-label">이메일 (ID)</label>
-            <input type="email" name="email" class="form-control" required>
+    <div class="terminal-header">
+        <span class="terminal-title">NEW_USER_REGISTRATION.exe</span>
+        <div class="window-controls">
+            <div class="control-box"></div>
+            <div class="control-box" style="background: #ff0055;"></div>
         </div>
-        <div class="mb-3">
-            <label class="form-label">비밀번호</label>
-            <input type="password" name="password" class="form-control" required>
-        </div>
-        <div class="mb-3">
-            <label class="form-label">닉네임</label>
-            <input type="text" name="nickname" class="form-control" required>
-        </div>
-        <button type="submit" class="btn btn-success w-100">가입하기</button>
-    </form>
+    </div>
 
-    <div class="mt-3 text-center">
-        <a href="${pageContext.request.contextPath}/user/login">로그인 하러가기</a>
+    <div class="terminal-body">
+        <form action="${pageContext.request.contextPath}/user/signupProcess" method="post">
+
+            <div class="input-group">
+                <span class="input-label">EMAIL   :</span>
+                <span style="color:#aaa;">[</span>
+                <input type="email" name="email" class="pixel-input" placeholder="user@game.com" required>
+                <span style="color:#aaa;">]</span>
+            </div>
+
+            <div class="input-group">
+                <span class="input-label">PASSWD  :</span>
+                <span style="color:#aaa;">[</span>
+                <input type="password" name="password" class="pixel-input" required>
+                <span style="color:#aaa;">]</span>
+            </div>
+
+            <div class="input-group">
+                <span class="input-label">NICKNAME:</span>
+                <span style="color:#aaa;">[</span>
+                <input type="text" name="nickname" class="pixel-input" required>
+                <span style="color:#aaa;">]</span>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="pixel-btn btn-login" style="color:#00ffff; border-color:#00ffff; box-shadow:0 0 10px #00ffff;">
+                    JOIN GAME
+                </button>
+
+                <a href="${pageContext.request.contextPath}/user/login" class="pixel-btn btn-register" style="color:#fff; border-color:#fff; box-shadow:none; text-decoration:none;">
+                    CANCEL
+                </a>
+            </div>
+
+        </form>
+
+        <div class="system-msg" style="color: #00ff00; margin-top: 30px;">
+            WAITING_FOR_NEW_PLAYER_DATA...
+        </div>
     </div>
 </div>
 

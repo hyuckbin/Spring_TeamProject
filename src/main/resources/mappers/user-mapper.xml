@@ -20,5 +20,8 @@
 
     <select id="checkEmail" parameterType="String" resultType="int">
         SELECT COUNT(*) FROM Users WHERE email = #{email}
+
+    <select id="getPoint">
+        SELECT point FROM Users WHERE user_id = #{userId}
     </select>
 </mapper>

@@ -10,4 +10,7 @@ public interface UserDAO {
     UserVO login(UserVO vo);
 
     public int checkEmail(String email);
+
+    int getPoint(long userId);
+
 }
