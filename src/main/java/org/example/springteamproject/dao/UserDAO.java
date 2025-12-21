@@ -9,5 +9,8 @@ public interface UserDAO {
     int updateUserPoint(UserVO vo); // 포인트 변경 (증가/감소)
     UserVO login(UserVO vo);
 
+    public int checkEmail(String email);
+
     int getPoint(long userId);
+
 }

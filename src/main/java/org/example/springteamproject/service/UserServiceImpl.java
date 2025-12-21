@@ -21,6 +21,9 @@ public class UserServiceImpl {
         return userDAO.login(vo);
     }
 
+    public int checkEmail(String email) {
+        return userDAO.checkEmail(email);
+
     public int getPoint(long userId) {
         return userDAO.getPoint(userId);
     }
