@@ -27,5 +27,10 @@ public class MainController {
         return "main"; // collection.jsp
     }
 
+    @RequestMapping(value = "/", method = RequestMethod.GET)
+    public String index() {
+        return "index"; // collection.jsp
+    }
+
 
 }

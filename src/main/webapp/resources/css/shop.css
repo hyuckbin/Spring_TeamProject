@@ -1,6 +1,5 @@
 @charset "UTF-8";
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
-/* 1. 갈무리 폰트 로드 */
 @import url('https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css');
 
 .terminal-title, .window-header, h2 {
@@ -14,20 +13,97 @@ body {
     margin: 0;
     padding: 0;
     height: 100vh;
+
+    /* [수정 1] Flex 방향을 세로(Column)로 변경 */
+    display: flex;
+    flex-direction: column;
+
+    /* [수정 2] 가로 중앙 정렬 제거 (헤더가 꽉 차게 하기 위해) */
+    /* align-items: center;  <-- 이 줄을 삭제하거나 주석 처리 */
+
+    overflow: hidden;
+}
+
+.shop-header {
+    /* [수정 3] 헤더가 화면 너비를 꽉 채우도록 설정 */
+    width: 100%;
+    box-sizing: border-box; /* 패딩이 너비에 포함되도록 */
+
+    padding: 10px 15px;
+    border-bottom: 2px solid #00ffff;
+    background-color: #050011;
+    color: #00ffff;
+    font-size: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.control-group {
     display: flex;
     align-items: center;
-    overflow: hidden;
+    gap: 8px;
+    flex-grow: 1;
+}
+
+.pixel-search {
+    background: #000;
+    border: 2px solid #00ffff;
+    color: #fff;
+    font-family: 'Galmuri9', 'Press Start 2P', cursive;
+    font-size: 10px;
+    padding: 5px 8px;
+    width: 120px;
+    outline: none;
+}
+.pixel-search:focus {
+    border-color: #ff00ff;
+    box-shadow: 0 0 5px #ff00ff;
+}
+.pixel-search::placeholder { color: #555; }
+
+.pixel-sort {
+    background: #000;
+    border: 2px solid #00ffff;
+    color: #fff;
+    font-family: 'Galmuri9', 'Press Start 2P', cursive;
+    font-size: 10px;
+    padding: 4px;
+    outline: none;
+    cursor: pointer;
+}
+.pixel-sort:focus { border-color: #ff00ff; }
+
+/* 총 개수 표시 */
+.total-count {
+    font-size: 10px;
+    color: #ff00ff;
+    white-space: nowrap;
+}
+
+/* 검색 결과 없음 메시지 */
+.empty-msg {
+    color: #555;
+    margin-top: 50px;
+    font-size: 10px;
+    text-align: center;
+    width: 100%;
+    display: none;
 }
 
 /* 가로 스크롤 컨테이너 */
 .shop-container {
     display: grid;
-    grid-template-rows: repeat(2, 230px);
+    grid-template-rows: repeat(2, 210px);
     grid-auto-flow: column;
     gap: 10px 8px;
 
     width: 100%;
-    height: 480px;
+    /* [수정 4] 남은 높이를 모두 사용하도록 설정 */
+    height: 100%;
+
     overflow-x: auto;
     overflow-y: hidden;
     padding: 10px 15px;
@@ -46,25 +122,23 @@ body {
     border: 1px solid #000;
 }
 
-/* 3. 아이템 카드 (Compact Layout) */
+/* 3. 아이템 카드 */
 .item-card {
     background-color: transparent;
-    width: 150px; /* 너비 살짝 축소 */
-    height: 220px; /* 높이 확보 */
+    width: 150px;
+    height: 220px;
     box-sizing: border-box;
 
-    /* [수정4] 내부 간격 최소화 (Flex 사용) */
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start; /* 위쪽부터 차곡차곡 */
-    gap: 6px; /* 요소 사이 간격 6px로 통일 */
+    justify-content: flex-start;
+    gap: 6px;
 }
 
-/* 4. 이미지 래퍼 (크기 확대) */
+/* 4. 이미지 래퍼 */
 .img-wrapper {
     position: relative;
-    /* [수정2] 사진 크기 확대 (90px -> 130px) */
     width: 130px;
     height: 130px;
 
@@ -72,7 +146,7 @@ body {
     justify-content: center;
     align-items: center;
     background: #111;
-    margin-top: 5px; /* 상단 여백 최소화 */
+    margin-top: 5px;
 }
 
 .item-img {
@@ -84,64 +158,45 @@ body {
     box-sizing: border-box;
     background-color: #000;
 }
-/* shop.css 하단의 등급별 테두리 부분 수정 */
 
-/* [수정] 클래스 명을 구체적으로 지정하여 우선순위 높임 */
-.item-img.border-COMMON {
-    border-color: #a0a0a0;
-    box-shadow: 0 0 5px #a0a0a0;
-}
+/* 등급별 테두리 */
+.item-img.border-COMMON { border-color: #a0a0a0; box-shadow: 0 0 5px #a0a0a0; }
+.item-img.border-RARE   { border-color: #00ffff; box-shadow: 0 0 8px #00ffff; }
+.item-img.border-EPIC   { border-color: #ff00ff; box-shadow: 0 0 8px #ff00ff; }
+.item-img.border-LEGEND { border-color: #ffd700; box-shadow: 0 0 10px #ffd700; }
 
-.item-img.border-RARE {
-    border-color: #00ffff;
-    box-shadow: 0 0 8px #00ffff;
-}
-
-.item-img.border-EPIC {
-    border-color: #ff00ff;
-    box-shadow: 0 0 8px #ff00ff;
-}
-
-.item-img.border-LEGEND {
-    border-color: #ffd700;
-    box-shadow: 0 0 10px #ffd700;
-}
-/* 5. 텍스트 정보 (Compact) */
+/* 5. 텍스트 정보 */
 .item-info {
     text-align: center;
     width: 100%;
-    /* [수정4] 불필요한 마진 제거 */
     margin: 0;
     line-height: 1.2;
 }
 
 .item-name {
-    font-size: 12px;
+    font-size: 11px;
     color: #fff;
     margin-bottom: 3px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-width: 140px; /* 이름 길면 잘리게 */
+    max-width: 140px;
 }
 
-/* [수정3] 가격/수량 한 줄 스타일 */
 .item-meta {
-    font-size: 10px; /* 글씨 작게 */
-    color: #ffd700; /* 가격 색상 */
-    letter-spacing: -0.5px; /* 자간 좁게 */
+    font-size: 10px;
+    color: #ffd700;
+    letter-spacing: -0.5px;
 }
 .stock-text {
-    color: #888; /* 수량은 회색으로 */
+    color: #888;
     margin-left: 4px;
 }
 
-/* 6. Buy 버튼 (작고 납작하게) */
+/* 6. Buy 버튼 */
 .btn-buy {
-    /* [수정2] 버튼 작게 */
-    width: 120px; /* 이미지 너비와 맞춤 */
-    padding: 6px 0; /* 패딩 축소 */
-
+    width: 120px;
+    padding: 6px 0;
     font-family: 'Press Start 2P', cursive;
     font-size: 9px;
     cursor: pointer;
@@ -149,7 +204,7 @@ body {
     background-color: #000;
     color: #ffd700;
     border: 2px solid #ffd700;
-    box-shadow: 3px 3px 0px #b8860b; /* 그림자도 살짝 줄임 */
+    box-shadow: 3px 3px 0px #b8860b;
 
     transition: all 0.1s;
     transform: translateY(0);

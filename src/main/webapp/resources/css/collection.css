@@ -25,15 +25,60 @@ body {
 
 /* 2. 헤더 */
 .collection-header {
-    padding: 10px 20px;
+    padding: 10px 15px;
     border-bottom: 2px solid #ff00ff;
     background-color: #050011;
     color: #ff00ff;
-    font-size: 12px;
+    font-size: 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     flex-shrink: 0;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-grow: 1; /* 남은 공간 차지 */
+}
+
+/* 픽셀 스타일 인풋 (검색창) */
+.pixel-search {
+    background: #000;
+    border: 2px solid #ff00ff;
+    color: #fff;
+    font-family: 'Galmuri9', 'Press Start 2P', cursive;
+    font-size: 10px;
+    padding: 5px 8px;
+    width: 120px;
+    outline: none;
+}
+.pixel-search:focus {
+    border-color: #00ffff; /* 포커스 시 색상 변경 */
+    box-shadow: 0 0 5px #00ffff;
+}
+.pixel-search::placeholder { color: #555; }
+
+/* 픽셀 스타일 셀렉트 (정렬) */
+.pixel-sort {
+    background: #000;
+    border: 2px solid #ff00ff;
+    color: #fff;
+    font-family: 'Galmuri9', 'Press Start 2P', cursive;
+    font-size: 10px;
+    padding: 4px;
+    outline: none;
+    cursor: pointer;
+}
+.pixel-sort:focus { border-color: #00ffff; }
+
+/* 총 개수 표시 */
+.total-count {
+    font-size: 10px;
+    color: #00ffff;
+    white-space: nowrap;
 }
 
 /* 3. 그리드 컨테이너 */
