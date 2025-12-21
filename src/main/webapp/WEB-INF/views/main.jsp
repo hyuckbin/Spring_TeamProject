@@ -16,8 +16,8 @@
     </div>
 
     <div class="coin-display">
-        <div class="coin-icon">P</div>
-        <span class="coin-amount">${sessionScope.login.point}P</span>
+        <img src="${pageContext.request.contextPath}/resources/img/point.png" width="20px" height="20px">
+        <span class="coin-amount">${sessionScope.login.point}</span>
     </div>
 </div>
 

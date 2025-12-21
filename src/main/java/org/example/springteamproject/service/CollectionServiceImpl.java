@@ -13,6 +13,6 @@ public class CollectionServiceImpl {
     private CollectionDAO collectionDAO;
 
     public List<CollectionVO> getMyCollection(Long userId) {
-        return collectionDAO.getMyCollection(userId);
+        return collectionDAO.selectMyCollection(userId);
     }
 }

@@ -42,7 +42,7 @@
 
     <select id="selectListByDate" resultType="org.example.springteamproject.vo.TodoVO">
         SELECT * FROM Todos
-        WHERE user_id = #{userId} AND dueDate = #{date}
+        WHERE user_id = #{userId} AND due_date = #{date}
         ORDER BY
             is_done ASC,   priority DESC, todo_id ASC
     </select>

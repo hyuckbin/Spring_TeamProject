@@ -22,7 +22,7 @@
         <div class="col-card">
 
             <div class="img-wrapper">
-                <img src="${pageContext.request.contextPath}/resources/img/${col.imageUrl}"
+                <img src="${pageContext.request.contextPath}/resources/img/characters/${col.imageUrl}"
                      class="monster-img border-${col.grade}"
                      alt="${col.name}"
                      onerror="this.src='https://via.placeholder.com/130/000000/FFFFFF?text=?'">

@@ -1,5 +1,18 @@
 @charset "UTF-8";
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+/* 1. 갈무리 폰트 로드 */
+@import url('https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css');
+
+/* 2. 폰트 적용 */
+body {
+    /* Galmuri9가 가장 일반적인 텍스트 크기에 적합합니다 */
+    font-family: 'Galmuri9', 'Press Start 2P', sans-serif !important;
+}
+
+/* 제목이나 큰 글씨는 조금 더 큰 버전인 Galmuri11을 써도 예쁩니다 */
+.terminal-title, .window-header, h2 {
+    font-family: 'Galmuri11', 'Press Start 2P', sans-serif !important;
+}
 
 /* 1. 기본 설정 */
 body {
@@ -7,7 +20,6 @@ body {
     color: #fff;
     margin: 0;
     padding: 0;
-    font-family: 'Press Start 2P', cursive;
     overflow: hidden; /* 전체 스크롤 방지 */
     height: 100vh;
     display: flex;
