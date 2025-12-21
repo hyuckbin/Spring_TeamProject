@@ -1,0 +1,91 @@
+@charset "UTF-8";
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css');
+
+/* 인트로 페이지 전용 스타일 */
+
+/* 1. 전체 설정 */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #050011; /* 아주 어두운 남색 배경 */
+    color: #fff;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Press Start 2P', cursive;
+
+    /* 중앙 정렬 Flex */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 2. 컨테이너 */
+.intro-container {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* 3. 게임 타이틀 */
+.game-title {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 60px;
+    margin: 0;
+    position: relative;
+    color: #fff;
+
+    text-shadow:
+            4px 4px 0px #ff00ff,
+            -4px -4px 0px #00ffff;
+
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* 4. 서브 타이틀 */
+.sub-title {
+    font-size: 14px;
+    color: #00ffff;
+    margin-bottom: 40px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 5px #00ffff;
+}
+
+/* 5. START 버튼 */
+.btn-start {
+    font-size: 24px;
+    text-decoration: none;
+    color: #ffd700;
+
+    padding: 15px 30px;
+    border: 4px solid #ffd700;
+    background: transparent;
+
+    box-shadow:
+            inset 0 0 0 0 #ffd700,
+            0 0 10px #ffd700;
+
+    cursor: pointer;
+    transition: all 0.2s;
+    animation: blink 1.5s infinite;
+}
+
+.btn-start:hover {
+    background-color: #ffd700;
+    color: #000;
+    animation: none;
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #ffd700;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
